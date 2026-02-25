@@ -1,0 +1,15 @@
+{
+  "name": "nine-mens-morris-lan-server",
+  "version": "1.0.0",
+  "description": "LAN multiplayer server for Nine Men's Morris game",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": ["nine mens morris", "malom", "multiplayer", "websocket", "lan"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "ws": "^8.14.0"
+  }
+}

@@ -1,0 +1,150 @@
+body {
+    background-color: #ffffcd;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+table {
+    border-collapse: collapse;
+    margin: 20px auto;
+    user-select: none;
+    -webkit-user-drag: none;
+    pointer-events: auto;
+    max-width: 100%;
+}
+
+.remove {
+    background-color: #d4a5e6;
+    cursor: pointer;
+}
+
+.highlight {
+    background-color: #6dfc6d;
+    cursor: pointer;
+    animation: pulse 1s infinite;
+    border-radius: 3px;
+}
+
+.selected {
+    background-color: #ff9e80;
+    border-radius: 3px;
+    animation: pulsebg 1s infinite alternate;
+}
+
+.mill {
+    background-color: #6bd1ff;
+    border-radius: 3px;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.9; }
+    50% { opacity: 1; }
+    100% { opacity: 0.9; }
+}
+
+@keyframes pulsebg {
+    0% { background-color: #ff9e80; }
+    50% { background-color: #ff8a6e; }
+    100% { background-color: #ff9e80; }
+}
+
+#egy, #ketto {
+    position: static;
+    margin: 10px;
+    text-align: center;
+}
+
+input {
+    background-color: rgba(51, 51, 51, 0.45);
+    border-radius: 8px;
+    border-width: 0;
+    color: #333333;
+    cursor: pointer;
+    display: inline-block;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    margin: 10px 0;
+    padding: 10px 12px;
+    text-align: center;
+    transition: all 200ms;
+    width: 100%;
+    max-width: 200px;
+}
+
+td {
+    width: 30px;
+    height: 30px;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    vertical-align: middle;
+}
+
+p {
+    margin: 10px 0;
+    text-align: center;
+}
+
+.game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 800px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.piece, .circle, .line {
+    width: 100%;
+    height: 100%;
+    user-select: none;
+    -webkit-user-drag: none;
+    display: block;
+}
+
+div {
+    text-align: center;
+    font-size: 1.55em;
+}
+
+@media only screen and (min-width: 600px) {
+    td {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+@media only screen and (max-width: 480px) {
+    h1 {
+        font-size: 18px;
+    }
+    
+    p {
+        font-size: 14px;
+    }
+    
+    td {
+        width: 25px;
+        height: 25px;
+    }
+}
+
+@media only screen and (max-width: 350px) {
+    td {
+        width: 20px;
+        height: 20px;
+    }
+}
