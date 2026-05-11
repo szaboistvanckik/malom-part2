@@ -1,0 +1,165 @@
+<Window x:Class="TaxManager.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:tk="http://schemas.xceed.com/wpf/xaml/toolkit"
+        Title="Adó Manager"
+        Height="560" MinHeight="500"
+        Width="900" MinWidth="700">
+
+    <Grid Margin="12">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="7*"/>
+            <ColumnDefinition Width="4*"/>
+        </Grid.ColumnDefinitions>
+
+        <GroupBox Header="Rögzített adótételek" Margin="0,0,8,0">
+            <ListBox x:Name="ListBox"
+                     MouseDown="ListBox_MouseDown"
+                     ItemsSource="{Binding TaxItems}"
+                     SelectedItem="{Binding SelectedTax}"
+                     HorizontalContentAlignment="Stretch"
+                     BorderThickness="0"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Border BorderBrush="LightGray" BorderThickness="0,0,0,1" Padding="5">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Name}"
+                                               TextTrimming="CharacterEllipsis" 
+                                               Foreground="{Binding PaidColor}" 
+                                               FontWeight="Bold" 
+                                               FontSize="14"
+                                               Padding="0, 0, 7, 0"/>
+
+                                    <TextBlock Text="{Binding DueDate, StringFormat='Határidő: {0:yyyy.MM.dd.}'}"
+                                               FontSize="11" 
+                                               Foreground="Gray" />
+                                </StackPanel>
+
+                                <TextBlock Grid.Column="1" 
+                                           VerticalAlignment="Center" 
+                                           FontWeight="Bold"
+                                           Text="{Binding TaxAmount, StringFormat={}{0:N0} Ft}"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </GroupBox>
+
+        <Grid Grid.Column="1" Margin="10,0,0,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0" 
+                  Margin="0,0,0,8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="110"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Label Content="Megnevezés:" 
+                       VerticalAlignment="Center"/>
+                <TextBox Grid.Column="1" Padding="5,6"
+                         Text="{Binding SelectedTax.Name, UpdateSourceTrigger=PropertyChanged}"
+                         Background="{Binding NameBackground}"/>
+            </Grid>
+
+            <Grid Grid.Row="1" Margin="0,0,0,8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="110"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Label Content="Alapösszeg (Ft):" VerticalAlignment="Center"/>
+                <TextBox Grid.Column="1" Padding="5,6"
+                         Text="{Binding SelectedTax.BaseAmount, UpdateSourceTrigger=PropertyChanged}"
+                         Background="{Binding BaseAmountBackground}"/>
+            </Grid>
+
+            <Grid Grid.Row="2" Margin="0,0,0,8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="110"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Label Content="Adókulcs (%):" 
+                       VerticalAlignment="Center"/>
+                <tk:IntegerUpDown Grid.Column="1" 
+                                  Padding="5,6"
+                                  Value="{Binding SelectedTax.TaxRate}"
+                                  Background="{Binding TaxRateBackground}"
+                                  Minimum="0" Maximum="100"/>
+            </Grid>
+
+            <Grid Grid.Row="3" Margin="0,0,0,8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="110"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Label Content="Határidő:" 
+                       VerticalAlignment="Center"/>
+                <DatePicker Grid.Column="1" 
+                            SelectedDate="{Binding SelectedTax.DueDate}"/>
+            </Grid>
+
+            <StackPanel Grid.Row="4" 
+                        Orientation="Horizontal" 
+                        Margin="0,0,0,8">
+                
+                <Label Content="Befizetve" 
+                       VerticalAlignment="Center"/>
+                <CheckBox IsChecked="{Binding SelectedTax.IsPaid}"
+                          VerticalAlignment="Center" 
+                          Margin="0,0,8,0"/>
+                
+            </StackPanel>
+
+            <Image Grid.Row="6" 
+                   Source="/logo.png" 
+                   Height="Auto" 
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"/>
+
+            <Grid Grid.Row="7" Margin="0,8,0,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Button Grid.Row="0" Grid.Column="0" Content="Hozzáadás"
+                        Margin="0,0,4,4" Padding="10,16" FontSize="14"
+                        Click="btnAdd_Click"/>
+                <Button Grid.Row="0" Grid.Column="1" Content="Új tétel"
+                        Margin="0,0,4,4" Padding="10,16" FontSize="14"
+                        Click="btnNew_Click"/>
+                <Button Grid.Row="0" Grid.Column="2" Content="Törlés"
+                        Margin="4,0,0,4" Padding="10,16" FontSize="14"
+                        Click="btnDelete_Click"/>
+                <Button Grid.Row="1" Grid.ColumnSpan="3" Content="Mentés fájlba"
+                        Margin="0,0,0,4" Padding="10,16" FontSize="14"
+                        Click="btnSave_Click"/>
+                <Button Grid.Row="2" Grid.ColumnSpan="3" Content="Betöltés fájlból"
+                        Padding="10,16" FontSize="14"
+                        Click="btnLoad_Click"/>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>

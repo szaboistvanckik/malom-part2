@@ -1,0 +1,5 @@
+Személyi jövedelemadó|850000|15|2025-05-20|False
+Általános forgalmi adó|320000|27|2025-04-30|True
+Társasági adó|1200000|9|2025-06-30|False
+KATA|50000|10|2025-03-31|True
+Helyi iparűzési adó|95000|2|2025-05-31|False
